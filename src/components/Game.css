@@ -1,0 +1,382 @@
+.game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+}
+
+.game-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 20px;
+  border-radius: 10px;
+  color: white;
+  z-index: 100;
+  min-width: 250px;
+}
+
+.hud-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.hud-label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.hud-value {
+  font-size: 16px;
+  color: #FFD700;
+}
+
+.health-bar {
+  flex: 1;
+  height: 20px;
+  background: #333;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #666;
+}
+
+.health-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF0000, #00FF00);
+  transition: width 0.3s ease;
+}
+
+.controls-info {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  padding: 15px 30px;
+  border-radius: 10px;
+  color: white;
+  text-align: center;
+  z-index: 100;
+}
+
+.controls-info p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.upgrade-toggle-btn {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.upgrade-toggle-btn:hover {
+  background: #45a049;
+}
+
+.upgrade-menu {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.95);
+  padding: 40px;
+  border-radius: 20px;
+  color: white;
+  z-index: 200;
+  min-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.upgrade-menu h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 32px;
+  color: #FFD700;
+}
+
+.upgrade-menu h3 {
+  margin-top: 20px;
+  margin-bottom: 15px;
+  font-size: 24px;
+  color: #87CEEB;
+}
+
+.upgrade-grid {
+  display: grid;
+  gap: 30px;
+}
+
+.upgrade-section {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.upgrade-btn {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.upgrade-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.upgrade-btn:disabled {
+  background: #666;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.next-stage-btn {
+  width: 100%;
+  padding: 20px;
+  margin-top: 30px;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+
+.next-stage-btn:hover {
+  transform: scale(1.05);
+}
+
+.game-over {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.95);
+  padding: 60px;
+  border-radius: 20px;
+  color: white;
+  text-align: center;
+  z-index: 200;
+  border: 3px solid #FF0000;
+}
+
+.game-over h1 {
+  font-size: 48px;
+  color: #FF0000;
+  margin-bottom: 20px;
+}
+
+.game-over p {
+  font-size: 24px;
+  margin: 15px 0;
+}
+
+.game-over button {
+  margin-top: 30px;
+  padding: 15px 40px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.game-over button:hover {
+  background: #45a049;
+}
+
+/* Damage Indicators */
+.damage-indicator {
+  user-select: none;
+  font-family: 'Arial Black', sans-serif;
+}
+
+@keyframes damageFloat {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-30px) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.8);
+  }
+}
+
+/* Stage Complete Screen */
+.stage-complete {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, rgba(0, 100, 0, 0.95), rgba(0, 60, 0, 0.95));
+  padding: 40px;
+  border-radius: 15px;
+  color: white;
+  z-index: 200;
+  min-width: 400px;
+  box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+  text-align: center;
+  border: 3px solid #00FF00;
+}
+
+.stage-complete h1 {
+  margin-bottom: 20px;
+  font-size: 32px;
+  color: #FFD700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.stage-stats {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.stage-stats p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.stage-actions {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.stage-actions .heal-section,
+.stage-actions .upgrade-section {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.stage-actions h3 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #FFD700;
+}
+
+.heal-btn {
+  background: linear-gradient(to bottom, #00AA00, #006600);
+  border: 2px solid #00FF00;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  width: 100%;
+  transition: all 0.2s;
+}
+
+.heal-btn:hover:not(:disabled) {
+  background: linear-gradient(to bottom, #00CC00, #008800);
+  transform: scale(1.02);
+}
+
+.heal-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Milestone notification */
+.milestone-notification {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.95), rgba(255, 165, 0, 0.95));
+  color: #000;
+  padding: 15px 30px;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  z-index: 300;
+  animation: milestonePopIn 0.5s ease-out, milestoneFadeOut 0.5s ease-in 2.5s forwards;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+@keyframes milestonePopIn {
+  from {
+    transform: translateX(-50%) scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes milestoneFadeOut {
+  to {
+    transform: translateX(-50%) translateY(-20px);
+    opacity: 0;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .upgrade-menu {
+    min-width: 90%;
+    padding: 20px;
+  }
+
+  .stage-complete {
+    min-width: 90%;
+    padding: 20px;
+  }
+
+  .stage-actions {
+    flex-direction: column;
+  }
+
+  .hud {
+    min-width: 200px;
+    padding: 10px;
+  }
+  
+  .controls-info {
+    font-size: 12px;
+    padding: 10px 20px;
+  }
+}
